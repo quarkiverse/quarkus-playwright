@@ -32,7 +32,7 @@ import io.quarkus.test.common.QuarkusTestResource;
  * @see QuarkusPlaywrightManager
  * @since 1.0
  */
-@QuarkusTestResource(QuarkusPlaywrightManager.class)
+@QuarkusTestResource(value = QuarkusPlaywrightManager.class, restrictToAnnotatedClass = true)
 @Retention(RetentionPolicy.RUNTIME) // Annotation is retained at runtime for test setup.
 @Target(ElementType.TYPE) // Applied only at the class level.
 public @interface WithPlaywright {
