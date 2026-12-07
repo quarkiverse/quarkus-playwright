@@ -24,7 +24,7 @@
   </scm>
     <properties>
         <quarkus.version>4.0.1</quarkus.version>
-        <playright.version>1.65.1</playright.version>
+        <playright.version>1.65.2</playright.version>
     </properties>
     <dependencyManagement>
         <dependencies>
