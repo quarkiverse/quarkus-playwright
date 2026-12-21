@@ -77,11 +77,6 @@ class PlaywrightProcessor {
         final List<String> classNames = new ArrayList<>();
 
         classNames.add("com.microsoft.playwright.impl.Message");
-        classNames.add("com.microsoft.playwright.impl.SerializedArgument");
-        classNames.add("com.microsoft.playwright.impl.SerializedValue");
-        classNames.add("com.microsoft.playwright.impl.SerializedValue$O");
-        classNames.add("com.microsoft.playwright.impl.SerializedError");
-        classNames.add("com.microsoft.playwright.impl.SerializedError$Error");
         classNames.add("com.microsoft.playwright.options.WebErrorLocation");
         classNames.add(Browser.CloseOptions.class.getName());
         classNames.add(Browser.NewContextOptions.class.getName());
@@ -206,6 +201,8 @@ class PlaywrightProcessor {
         classNames.add(Page.WaitForWebSocketOptions.class.getName());
         classNames.add(Page.WaitForWorkerOptions.class.getName());
         classNames.addAll(collectImplementors(combinedIndex, Playwright.class.getName()));
+        // Playwright 1.66+ protocol DTOs, (de)serialized reflectively by Gson
+        classNames.addAll(collectPackageClasses(combinedIndex, "com.microsoft.playwright.impl.protocol"));
 
         //@formatter:on
         final TreeSet<String> uniqueClasses = new TreeSet<>(classNames);
@@ -301,6 +298,16 @@ class PlaywrightProcessor {
                 .collect(Collectors.toList());
         classes.add(className);
         Log.debugf("Subclasses: %s", classes);
+        return classes;
+    }
+
+    private List<String> collectPackageClasses(CombinedIndexBuildItem combinedIndex, String packageName) {
+        List<String> classes = combinedIndex.getIndex()
+                .getClassesInPackage(DotName.createSimple(packageName))
+                .stream()
+                .map(ClassInfo::toString)
+                .collect(Collectors.toList());
+        Log.debugf("Package %s classes: %s", packageName, classes);
         return classes;
     }
 
