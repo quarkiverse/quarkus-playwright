@@ -203,6 +203,10 @@ class PlaywrightProcessor {
         classNames.addAll(collectImplementors(combinedIndex, Playwright.class.getName()));
         // Playwright 1.66+ protocol DTOs, (de)serialized reflectively by Gson
         classNames.addAll(collectPackageClasses(combinedIndex, "com.microsoft.playwright.impl.protocol"));
+        // Playwright 1.66+ clones every *Options object (and its nested option types) reflectively
+        // via Utils.clone/convertType, so register all API option classes, not a hand-picked subset
+        classNames.addAll(collectPackageClasses(combinedIndex, "com.microsoft.playwright"));
+        classNames.addAll(collectPackageClasses(combinedIndex, "com.microsoft.playwright.options"));
 
         //@formatter:on
         final TreeSet<String> uniqueClasses = new TreeSet<>(classNames);
