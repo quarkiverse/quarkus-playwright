@@ -5,7 +5,8 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-import io.quarkus.test.common.QuarkusTestResource;
+import io.quarkus.test.common.TestResourceScope;
+import io.quarkus.test.common.WithTestResource;
 
 /**
  * Annotation to configure and enable Playwright for Quarkus tests.
@@ -13,6 +14,11 @@ import io.quarkus.test.common.QuarkusTestResource;
  * This annotation sets up a Playwright testing environment with options for
  * browser selection, debugging, and configuration of other Playwright features.
  * It is applied at the class level and managed by {@link QuarkusPlaywrightManager}.
+ * </p>
+ *
+ * <p>
+ * Test classes with identical {@code @WithPlaywright} settings (and the same test profile and test resources) share one
+ * running application and one Playwright browser context. Quarkus restarts when the settings differ.
  * </p>
  *
  * <p>
@@ -28,11 +34,11 @@ import io.quarkus.test.common.QuarkusTestResource;
  * </pre>
  * </p>
  *
- * @see io.quarkus.test.common.QuarkusTestResource
+ * @see io.quarkus.test.common.WithTestResource
  * @see QuarkusPlaywrightManager
  * @since 1.0
  */
-@QuarkusTestResource(value = QuarkusPlaywrightManager.class, restrictToAnnotatedClass = true)
+@WithTestResource(value = QuarkusPlaywrightManager.class, scope = TestResourceScope.MATCHING_RESOURCES)
 @Retention(RetentionPolicy.RUNTIME) // Annotation is retained at runtime for test setup.
 @Target(ElementType.TYPE) // Applied only at the class level.
 public @interface WithPlaywright {
