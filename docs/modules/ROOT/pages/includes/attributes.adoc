@@ -1,4 +1,4 @@
-:project-version: 4.0.1
+:project-version: 4.0.2
 
 :examples-dir: ./../examples/
 :runtime-dir: ./../../../../runtime
